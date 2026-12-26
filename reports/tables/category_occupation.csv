@@ -1,0 +1,12 @@
+Occupation,Count,Lower_Quality_Count,Lower_Quality_Proportion,Lower_Quality_Percentage
+Scientist,2,2,1.0,100.0
+Salesperson,7,7,1.0,100.0
+Sales Representative,1,1,1.0,100.0
+Software Engineer,3,2,0.6666666666666666,66.66666666666666
+Nurse,21,11,0.5238095238095238,52.38095238095239
+Doctor,21,8,0.38095238095238093,38.095238095238095
+Teacher,12,3,0.25,25.0
+Engineer,19,2,0.10526315789473684,10.526315789473683
+Accountant,10,0,0.0,0.0
+Lawyer,12,0,0.0,0.0
+Manager,1,0,0.0,0.0
