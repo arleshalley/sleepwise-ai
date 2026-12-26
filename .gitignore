@@ -38,3 +38,7 @@ models/*.mlmodel
 
 # Logs
 *.log
+
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,5 @@
+Threshold,Total_Groups,Linked_Pairs,Multi_Profile_Groups,Profiles_In_Multi_Profile_Groups,Largest_Group,Mixed_Target_Groups,Class_0_Groups,Class_1_Groups
+0.5,79,30,22,52,4,0,53,26
+1.0,51,125,16,74,10,0,34,17
+1.5,51,130,16,74,10,0,34,17
+2.0,50,174,17,76,10,1,34,17
