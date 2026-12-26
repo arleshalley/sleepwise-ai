@@ -66,6 +66,11 @@ FEATURE_SETS = {
     ]
 }
 
+FEATURE_SETS.update({
+    "sleep_only": ["Sleep Duration"],
+    "stress_only": ["Stress Level"]
+})
+
 FORBIDDEN_FEATURES = {
     "Person ID",
     "Quality of Sleep",

@@ -48,3 +48,35 @@ not replace professional medical assessment.
 ## Author
 
 Arles
+
+## Baseline Machine Learning Evaluation
+
+SLEEPWISE AI implements a reproducible baseline evaluation framework using Dummy Classification, Logistic Regression, and shallow Decision Trees.
+
+The framework compares seven fixed model configurations across four cross-validation protocols, including exact and near-duplicate group-aware validation.
+
+### Evaluation Architecture
+
+- Leakage-aware Scikit-learn preprocessing pipelines
+- Reusable model factory
+- Stratified and group-aware cross-validation
+- Out-of-fold probability predictions
+- Ten classification and probability evaluation metrics
+- Predictor-profile overlap diagnostics
+- Automated software tests
+
+### Run Baseline Experiments
+
+```bash
+python scripts/train_baselines.py
+python scripts/visualize_baselines.py
+python -m pytest -v
+```
+
+### Research Methodology
+
+The project investigates how dataset redundancy and validation design influence apparent machine-learning performance.
+
+Predictive performance is interpreted as an internal exploratory benchmark, not evidence of clinical diagnostic validity.
+
+See `docs/baseline_models.md` and `docs/validation_strategy.md` for methodological details.

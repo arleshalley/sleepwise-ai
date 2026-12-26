@@ -63,8 +63,8 @@ def sample_data():
 
 
 def test_feature_set_count():
-
-    assert len(FEATURE_SETS) == 5
+    
+    assert len(FEATURE_SETS) == 7
 
 
 def test_full_feature_count():
