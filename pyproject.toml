@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[project]
+name = "sleepwise-ai"
+version = "0.1.0"
+description = "Explainable AI for Adult Sleep Health"
+requires-python = ">=3.12"
