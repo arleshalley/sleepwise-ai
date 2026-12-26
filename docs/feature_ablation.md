@@ -131,11 +131,85 @@ This establishes a foundation for future cross-platform inference verification.
 
 ## 10. Results
 
-Pending completion of local experiments and empirical review.
+## Feature Ablation, Coefficient Stability and Shortcut Investigation
 
-All attempted validation configurations, including infeasible configurations, will be documented.
+### Objective
 
-No unverified performance values are assumed.
+Investigate whether predictive performance is distributed across multiple lifestyle and physiological variables or concentrated in a small subset of dominant predictors. Evaluate coefficient stability, input-profile exposure, and generalization under progressively stricter grouping constraints.
+
+### Experimental Design
+
+Seven logistic regression feature configurations were investigated using 109 deduplicated profiles.
+
+Three validation protocols were implemented:
+
+- Protocol D: common reference near-duplicate grouped validation.
+- Protocol E: reference groups merged according to identical selected model inputs.
+- Protocol F: reference groups merged according to near-identical selected model inputs.
+
+Sixteen of 21 planned experiment configurations were successfully evaluated. Five configurations were flagged as infeasible under the requested validation conditions. Infeasible experiments were not assigned artificial performance scores.
+
+### Primary Results
+
+The two-feature minimal logistic regression model, using sleep duration and stress level, achieved the strongest pooled discrimination on the common reference folds:
+
+- ROC-AUC: 0.9895
+- Accuracy: 0.9633
+- Recall: 0.9722
+- Specificity: 0.9589
+- F1 score: 0.9459
+- Brier score: 0.0317
+
+Removing both sleep duration and stress level from the full feature configuration reduced ROC-AUC from 0.9707 to 0.7040.
+
+Under exact-input grouped validation, the minimal model retained strong discrimination, achieving ROC-AUC of 0.9960 with zero exact-input overlap between training and validation partitions.
+
+Near-input grouped validation was infeasible for the minimal configuration because similarity chaining produced a single connected component.
+
+### Coefficient Stability
+
+The minimal model demonstrated consistent coefficient directions across all five reference validation folds.
+
+- Sleep duration: mean standardized coefficient −2.1755, SD 0.1030.
+- Stress level: mean standardized coefficient +1.9332, SD 0.1598.
+- Both predictors demonstrated 100% sign consistency.
+
+These coefficients describe model associations and should not be interpreted as causal or clinical effect estimates.
+
+### Shortcut Investigation
+
+The minimal feature configuration contained 51 distinct input combinations, including three combinations associated with conflicting target labels.
+
+An in-sample majority-label lookup achieved 97.25% accuracy using only sleep duration and stress level.
+
+This unusually strong two-feature relationship, together with substantial redundancy in the original dataset, raises concerns about shortcut learning, dataset construction, and external generalizability.
+
+However, these findings do not establish the dataset's generation mechanism or confirm synthetic provenance.
+
+### Engineering Verification
+
+All 66 automated tests passed, including tests covering:
+
+- Duplicate-aware validation.
+- Feature-specific grouping.
+- Connected-component chaining.
+- Grouping feasibility.
+- Target-independent grouping.
+- Preprocessing isolation.
+- Out-of-fold prediction integrity.
+- Evaluation metrics.
+- Coefficient stability.
+- Logistic regression equation reconstruction.
+
+Six research visualizations and associated numerical reports were generated.
+
+### Conclusion
+
+The minimal logistic regression model is retained as the provisional benchmark for subsequent model development.
+
+The dataset demonstrates a strong, low-dimensional predictive structure that warrants caution when interpreting near-perfect classification results.
+
+SLEEPWISE AI remains an educational machine learning and wellness research prototype. The current dataset does not establish clinical validity, real-world effectiveness, or diagnostic capability. Independent evaluation using appropriately sourced real-world data is required before considering medical applications.
 
 ## 11. Limitations
 

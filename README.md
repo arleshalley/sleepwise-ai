@@ -35,7 +35,23 @@ Core ML integration.
 
 ## Project Status
 
-Day 1 - Development Environment Setup
+### Day 7 — Feature Ablation and Shortcut Investigation
+
+- Evaluated seven logistic regression feature configurations.
+- Implemented feature-specific exact and near-input grouping.
+- Completed 16 of 21 validation experiments.
+- Investigated coefficient stability and classification errors.
+- Identified strong low-dimensional predictive structure.
+- Achieved 0.9895 pooled ROC-AUC using two predictors
+  on common reference folds.
+- Achieved 0.9960 ROC-AUC under exact-input grouped
+  validation.
+- Generated six research visualizations.
+- Passed all 66 automated tests.
+
+See [Feature Ablation Report](docs/feature_ablation.md).
+
+Results are exploratory and do not establish clinical validity.
 
 ## Disclaimer
 
