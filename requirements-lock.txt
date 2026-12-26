@@ -100,7 +100,7 @@ seaborn==0.13.2
 Send2Trash==2.2.0
 shap==0.54.1
 six==1.17.0
--e git+https://github.com/arleshalley/sleepwise-ai.git@33c2ff9b6edbcc84e3a269b678a0e7da50ebaf29#egg=sleepwise_ai
+-e git+https://github.com/arleshalley/sleepwise-ai.git@e7c4c65cf340554bf8a06e8d9d10b35aa3bf67d6#egg=sleepwise_ai
 slicer==0.0.8
 soupsieve==4.1.6
 stack-data==0.6.3
