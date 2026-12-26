@@ -42,3 +42,6 @@ models/*.mlmodel
 *.egg-info/
 build/
 dist/
+# Local validation artifacts
+reports/validation/fold_assignments.csv
+reports/validation/validation_details.csv
