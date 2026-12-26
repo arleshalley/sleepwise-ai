@@ -133,9 +133,79 @@ python -m pytest -v
 
 ## 11. Results
 
-Pending local execution and empirical review.
+### 11.1. Near-Duplicate Grouped Validation
 
-No performance values are assumed or fabricated.
+The following pooled out-of-fold results were obtained under Experiment D, using 109 unique predictor profiles.
+
+| Model | ROC-AUC | Average Precision |
+|---|---:|---:|
+| Dummy Classifier | 0.481 | 0.322 |
+| Sleep-only Logistic Regression | 0.978 | 0.958 |
+| Stress-only Logistic Regression | 0.969 | 0.942 |
+| Minimal Logistic Regression | 0.990 | 0.975 |
+| Full Logistic Regression | 0.971 | 0.934 |
+| Reduced Logistic Regression | 0.971 | 0.935 |
+| Decision Tree | 0.968 | 0.952 |
+
+### 11.2. Model Parsimony
+
+The minimal Logistic Regression model, using only Sleep Duration and Stress Level, achieved the highest observed pooled ROC-AUC and Average Precision among the evaluated baseline configurations.
+
+It also demonstrated the lowest observed Brier score, approximately 0.032, compared with approximately 0.078 for the full Logistic Regression model.
+
+These findings suggest that additional predictors may not provide incremental predictive value under the current evaluation framework.
+
+However, the observed differences do not establish statistically significant superiority.
+
+### 11.3. Validation Robustness
+
+The minimal Logistic Regression model exhibited the smallest observed pooled ROC-AUC reduction between naive and near-duplicate grouped validation.
+
+This suggests relatively low sensitivity to the evaluated changes in validation protocol and observation weighting.
+
+However, near-duplicate grouping was defined using the full predictor space. Feature-specific predictor overlap may remain present for reduced and minimal models.
+
+Additional feature-specific group-aware validation is therefore required.
+
+### 11.4. Reference Model Classification Performance
+
+The predefined reduced Logistic Regression reference model produced the following pooled confusion matrix under Experiment D:
+
+- True negatives: 70
+- False positives: 3
+- False negatives: 4
+- True positives: 32
+
+Derived classification metrics:
+
+- Accuracy: 93.58%
+- Sensitivity: 88.89%
+- Specificity: 95.89%
+- Precision: 91.43%
+- Balanced accuracy: 92.39%
+- F1-score: 90.14%
+
+These metrics describe classification of operational dataset labels rather than clinical diagnostic performance.
+
+### 11.5. Potential Shortcut Learning
+
+The exceptionally high discrimination achieved by single-feature and two-feature models raises the possibility that Sleep Duration and Stress Level are closely coupled to the dataset's underlying labeling mechanism.
+
+This observation is consistent with the large standardized effect sizes identified during exploratory analysis.
+
+The underlying data-generation process remains unverified.
+
+Further feature ablation, coefficient stability analysis, feature-specific grouped validation, and decision-rule investigation are required.
+
+### 11.6. Interpretation
+
+The minimal Logistic Regression model is retained as a leading exploratory baseline candidate.
+
+No final model selection has been performed.
+
+The results represent internal exploratory benchmarking and must not be interpreted as evidence of clinical diagnostic validity or real-world generalization.
+
+Numerical ROC-AUC and Average Precision values in this section are rounded to three decimal places. Brier scores are approximate chart-derived values pending verification against the numerical experiment reports.
 
 ## 12. Limitations
 
