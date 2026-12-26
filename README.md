@@ -55,6 +55,20 @@ SLEEPWISE AI implements a reproducible baseline evaluation framework using Dummy
 
 The framework compares seven fixed model configurations across four cross-validation protocols, including exact and near-duplicate group-aware validation.
 
+### Preliminary Baseline Results
+
+Under near-duplicate grouped cross-validation, the two-feature Logistic Regression baseline achieved a pooled ROC-AUC of 0.990 and Average Precision of 0.975.
+
+The minimal model uses Sleep Duration and Stress Level and demonstrated stronger observed discrimination and lower probability prediction error than the evaluated full-feature baseline.
+
+These findings motivate further investigation of model parsimony, feature redundancy, potential shortcut learning, and feature-specific validation robustness.
+
+![Baseline ROC-AUC Comparison](reports/baselines/figures/01_auc_comparison.png)
+
+![Near-Grouped ROC Curves](reports/baselines/figures/02_roc_curves_near_grouped.png)
+
+All results represent exploratory internal validation on a small dataset with uncertain provenance. SLEEPWISE AI is not a clinically validated diagnostic system.
+
 ### Evaluation Architecture
 
 - Leakage-aware Scikit-learn preprocessing pipelines
@@ -80,3 +94,24 @@ The project investigates how dataset redundancy and validation design influence 
 Predictive performance is interpreted as an internal exploratory benchmark, not evidence of clinical diagnostic validity.
 
 See `docs/baseline_models.md` and `docs/validation_strategy.md` for methodological details.
+
+## Model Robustness and Shortcut Learning
+
+SLEEPWISE AI extends conventional machine-learning evaluation with an investigation of feature redundancy, model parsimony, coefficient stability, and potential shortcut learning.
+
+Seven Logistic Regression feature configurations are evaluated using common near-duplicate grouped validation and additional model-specific exact and near-duplicate grouping constraints.
+
+The experimental framework explicitly detects infeasible validation configurations rather than relaxing grouping constraints to obtain favorable results.
+
+### Reproduce Day 7 Experiments
+
+```bash
+python scripts/run_ablation.py
+python scripts/analyze_shortcuts.py
+python scripts/visualize_ablation.py
+python -m pytest -v
+```
+
+See `docs/feature_ablation.md` for the complete experimental methodology.
+
+All model results represent exploratory internal benchmarking and do not establish clinical validity or external generalizability.

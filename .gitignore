@@ -48,3 +48,13 @@ reports/validation/validation_details.csv
 
 # Local baseline evaluation artifacts
 reports/baselines/oof_predictions.csv
+
+# Local ablation and shortcut-analysis artifacts
+reports/ablation/oof_predictions.csv
+reports/ablation/misclassified_profiles.csv
+reports/ablation/fold_coefficients.csv
+
+# Descriptive model artifacts pending review
+reports/ablation/minimal_equation.json
+reports/ablation/descriptive_tree_rules.txt
+reports/ablation/figures/06_descriptive_decision_surface.png

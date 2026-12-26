@@ -1,0 +1,8 @@
+Feature_Set,Unique_Input_Combinations,Repeated_Input_Combinations,Mixed_Label_Combinations,Profiles_In_Mixed_Combinations,In_Sample_Lookup_Accuracy
+full,109,0,0,0,1.0
+reduced,109,0,0,0,1.0
+no_occupation,106,3,0,0,1.0
+no_sleep_stress,77,24,0,0,1.0
+minimal,51,29,3,10,0.9724770642201835
+sleep_only,27,26,4,18,0.944954128440367
+stress_only,6,6,2,37,0.944954128440367
