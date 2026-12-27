@@ -58,3 +58,7 @@ reports/ablation/fold_coefficients.csv
 reports/ablation/minimal_equation.json
 reports/ablation/descriptive_tree_rules.txt
 reports/ablation/figures/06_descriptive_decision_surface.png
+
+# Day 8 generated benchmark reports
+reports/day8/
+reports/day8_*/
