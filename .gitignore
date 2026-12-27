@@ -64,7 +64,9 @@ reports/ablation/figures/06_descriptive_decision_surface.png
 reports/day8/
 reports/day8_*/
 
-# Day 9 generated reports
+# Day 9 experiment artifacts
 reports/day9*/
+
+# Python cache
 __pycache__/
 .pytest_cache/
