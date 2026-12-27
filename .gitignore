@@ -67,6 +67,5 @@ reports/day8_*/
 # Day 9 experiment artifacts
 reports/day9*/
 
-# Python cache
-__pycache__/
-.pytest_cache/
+# Day 10 research artifacts
+reports/day10*/
