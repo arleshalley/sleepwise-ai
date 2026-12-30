@@ -207,7 +207,72 @@ The results represent internal exploratory benchmarking and must not be interpre
 
 Numerical ROC-AUC and Average Precision values in this section are rounded to three decimal places. Brier scores are approximate chart-derived values pending verification against the numerical experiment reports.
 
-## 12. Limitations
+## 12. Final Numerical Verification and Residual Feature Overlap
+
+### 12.1. Automated Testing
+
+All 51 automated tests passed successfully under Python 3.14.0 and pytest 9.2.0, with a total execution time of 2.84 seconds.
+
+The aggregate experiment reports contain 28 model-protocol combinations and 6,762 pooled out-of-fold observations, consistent with the planned seven baseline models, four validation protocols, and five-fold evaluation design.
+
+### 12.2. Minimal Logistic Regression Performance
+
+Under near-duplicate grouped validation, the minimal Logistic Regression model achieved:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.9633 |
+| Balanced Accuracy | 0.9656 |
+| Precision | 0.9211 |
+| Recall | 0.9722 |
+| Specificity | 0.9589 |
+| F1-score | 0.9459 |
+| Pooled ROC-AUC | 0.9895 |
+| Mean Fold ROC-AUC | 0.9908 |
+| Fold ROC-AUC Standard Deviation | 0.0205 |
+| Average Precision | 0.9754 |
+| Brier Score | 0.0317 |
+| Log Loss | 0.1227 |
+| Brier Skill Score | 0.8569 |
+
+The pooled confusion matrix consisted of 70 true negatives, 3 false positives, 1 false negative, and 35 true positives.
+
+The minimal model achieved 105 correct classifications among 109 unique profiles.
+
+### 12.3. Residual Feature-Specific Overlap
+
+Despite full-feature near-duplicate grouped validation, identical predictor combinations remained present across training and validation folds for some reduced-input models.
+
+| Model | Exposed Validation Profiles |
+|---|---:|
+| Stress-only Logistic Regression | 100.00% |
+| Sleep-only Logistic Regression | 91.74% |
+| Minimal Logistic Regression | 54.13% |
+| Full Logistic Regression | 0.00% |
+| Reduced Logistic Regression | 0.00% |
+| Decision Tree | 0.00% |
+
+For the minimal model, 59 of 109 validation profiles shared an identical selected-feature combination with their corresponding training fold.
+
+Identical predictor values do not necessarily establish data leakage. However, given the dataset's uncertain provenance and substantial redundancy, feature-specific group-aware validation is required to investigate performance on unseen predictor combinations.
+
+### 12.4. Fold-Level Versus Pooled Discrimination
+
+The Sleep-only Logistic Regression model achieved the highest mean fold ROC-AUC of 0.9960, with a standard deviation of 0.0066.
+
+The minimal Logistic Regression model achieved the highest pooled ROC-AUC of 0.9895.
+
+Both metrics will be retained in subsequent experiments because they characterize different aspects of cross-validation performance.
+
+### 12.5. Model Selection Status
+
+Minimal Logistic Regression remains the leading exploratory baseline candidate based on its pooled discrimination, classification performance, probability prediction error, and model parsimony.
+
+Final model selection is deferred until feature-specific grouped validation, feature ablation, shortcut-learning investigation, probability calibration assessment, and advanced model benchmarking have been completed.
+
+These results do not establish clinical validity, causal relationships, or external generalizability.
+
+## 13. Limitations
 
 The dataset contains substantial exact and near-duplicate structure, uncertain provenance, and potentially synthetic labeling relationships.
 
