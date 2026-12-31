@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleepwise AI · Research API</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:850px;background:#f4f8f7;color:#142f37;font:16px/1.55 system-ui}
+section{background:white;padding:22px;border:1px solid #cededb;border-radius:14px;margin:18px 0}
+button{border:0;background:#00685d;color:white;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.55}a{color:#00685d}h1,h2{line-height:1.2}textarea,pre{box-sizing:border-box;width:100%;padding:15px;background:#edf4f4;color:#173743;border:1px solid #bcd3d1;border-radius:8px;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Sleepwise AI</h1><p>Local research API · Use invented data only. Both scores are uncalibrated. No clinical decisions.</p>
+<section><h2>Service checks</h2>
+<a href="/health">Liveness</a> · <a href="/ready">Readiness</a> · <a href="/v1/model">Model metadata</a> · <a href="/openapi.json">OpenAPI</a>
+<p id="status" role="status">Checking the model…</p></section>
+<section><h2>POST /v1/predict</h2>
+<label for="data">Edit the artificial example. Send exactly nine fields using the original units.</label>
+<textarea id="data" rows="13" spellcheck="false" autocomplete="off"></textarea>
+<button id="send" disabled>Run both models</button> <button id="reset">Restore example</button>
+<pre id="result" aria-live="polite">Results will appear here.</pre>
+<p>A decision of 1 means the score reached 0.5 for the recorded low sleep quality label. An invalid profile receives no score.</p>
+<p>400 malformed JSON or query · 413 over 8 KiB · 415 wrong format · 422 field, category or range error · 503 model unavailable</p></section>
+<script>
+const el=id=>document.getElementById(id)
+async function reset(){
+ el('send').disabled=true
+ el('result').textContent='Results will appear here.'
+ try{
+ const r=await fetch('/v1/example')
+ if(!r.ok) throw Error()
+ el('data').value=JSON.stringify(await r.json(),null,2)
+ const m=await (await fetch('/v1/model')).json()
+ el('status').textContent='Ready · '+m.version+' · '+Object.values(m.candidates).join(' and ')
+ el('send').disabled=false
+ }catch{el('status').textContent='Model unavailable. Check the local bundle and restart the service.'}
+}
+el('reset').onclick=reset
+el('send').onclick=async()=>{
+ try{
+ const r=await fetch('/v1/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:el('data').value})
+ el('result').textContent='HTTP '+r.status+'\n'+JSON.stringify(await r.json(),null,2)
+ }catch{el('result').textContent='Connection failed.'}
+}
+reset()
+</script></html>
